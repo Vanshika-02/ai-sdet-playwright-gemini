@@ -1,0 +1,243 @@
+{
+  "test_cases": [
+    {
+      "id": "TC001_GET_AllProducts_Success",
+      "title": "Retrieve All Products - Happy Path",
+      "description": "Verify that a GET request to retrieve all products returns a 200 OK status code and a list (potentially empty) of products.",
+      "method": "GET",
+      "endpoint": "/api/v1/products",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "payload": null,
+      "expected_status_code": 200,
+      "expected_response_pattern": "An array containing product objects, e.g., [{\"id\": 1, \"name\": \"Product A\", ...}]"
+    },
+    {
+      "id": "TC002_GET_SingleProduct_Success",
+      "title": "Retrieve Single Product by ID - Happy Path",
+      "description": "Verify that a GET request for an existing product ID returns a 200 OK status code and the correct product object.",
+      "method": "GET",
+      "endpoint": "/api/v1/products/{existingProductId}",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "payload": null,
+      "expected_status_code": 200,
+      "expected_response_pattern": "A single product object matching the requested ID, e.g., {\"id\": {existingProductId}, \"name\": \"Product B\", ...}"
+    },
+    {
+      "id": "TC003_GET_SingleProduct_NotFound",
+      "title": "Retrieve Single Product by ID - Not Found",
+      "description": "Verify that a GET request for a non-existent product ID returns a 404 Not Found status code and an appropriate error message.",
+      "method": "GET",
+      "endpoint": "/api/v1/products/99999",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "payload": null,
+      "expected_status_code": 404,
+      "expected_response_pattern": "Error message indicating 'Product not found' or similar."
+    },
+    {
+      "id": "TC004_POST_CreateProduct_Success_Auth",
+      "title": "Create Product - Happy Path with Authentication",
+      "description": "Verify that a POST request with a valid product payload and an authenticated admin token successfully creates a new product, returning 201 Created and the new product object.",
+      "method": "POST",
+      "endpoint": "/api/v1/products",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer <VALID_ADMIN_TOKEN>"
+      },
+      "payload": {
+        "name": "New Awesome Gadget",
+        "description": "A high-tech gadget for modern living.",
+        "price": 199.99,
+        "stock": 50
+      },
+      "expected_status_code": 201,
+      "expected_response_pattern": "A product object including a new 'id' and matching the submitted data."
+    },
+    {
+      "id": "TC005_POST_CreateProduct_Unauthorized",
+      "title": "Create Product - Unauthorized Access",
+      "description": "Verify that a POST request to create a product without an authorization token returns a 401 Unauthorized status code.",
+      "method": "POST",
+      "endpoint": "/api/v1/products",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "payload": {
+        "name": "Unauthorized Item",
+        "description": "Attempt to create without auth.",
+        "price": 10.00,
+        "stock": 10
+      },
+      "expected_status_code": 401,
+      "expected_response_pattern": "Error message indicating 'Unauthorized' or 'Authentication Required'."
+    },
+    {
+      "id": "TC006_POST_CreateProduct_MissingRequiredField",
+      "title": "Create Product - Invalid Payload (Missing Required Field)",
+      "description": "Verify that a POST request with a missing required field (e.g., 'name') in the payload returns a 400 Bad Request status code and an informative error message.",
+      "method": "POST",
+      "endpoint": "/api/v1/products",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer <VALID_ADMIN_TOKEN>"
+      },
+      "payload": {
+        "description": "This product lacks a name.",
+        "price": 25.00,
+        "stock": 30
+      },
+      "expected_status_code": 400,
+      "expected_response_pattern": "Error message indicating 'name is required' or similar validation failure."
+    },
+    {
+      "id": "TC007_POST_CreateProduct_InvalidDataType",
+      "title": "Create Product - Invalid Payload (Incorrect Data Type)",
+      "description": "Verify that a POST request with an incorrect data type for a field (e.g., 'price' as string instead of number) returns a 400 Bad Request status code.",
+      "method": "POST",
+      "endpoint": "/api/v1/products",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer <VALID_ADMIN_TOKEN>"
+      },
+      "payload": {
+        "name": "Bad Price Product",
+        "description": "Price is provided as a string.",
+        "price": "forty-two",
+        "stock": 20
+      },
+      "expected_status_code": 400,
+      "expected_response_pattern": "Error message indicating 'price must be a number' or similar type validation failure."
+    },
+    {
+      "id": "TC008_PUT_UpdateProduct_Success_Auth",
+      "title": "Update Product - Happy Path with Authentication",
+      "description": "Verify that a PUT request with valid updated product data and an authenticated admin token successfully updates an existing product, returning 200 OK and the updated product object.",
+      "method": "PUT",
+      "endpoint": "/api/v1/products/{existingProductId}",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer <VALID_ADMIN_TOKEN>"
+      },
+      "payload": {
+        "name": "Updated Awesome Gadget",
+        "description": "This gadget has been improved!",
+        "price": 219.99,
+        "stock": 60
+      },
+      "expected_status_code": 200,
+      "expected_response_pattern": "The updated product object with the modified fields."
+    },
+    {
+      "id": "TC009_PUT_UpdateProduct_Boundary_MaxStock",
+      "title": "Update Product - Boundary Testing (Max Stock)",
+      "description": "Verify that a PUT request with the 'stock' field set to its maximum allowed boundary value is accepted, returning 200 OK.",
+      "method": "PUT",
+      "endpoint": "/api/v1/products/{existingProductId}",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer <VALID_ADMIN_TOKEN>"
+      },
+      "payload": {
+        "name": "Max Stock Item",
+        "price": 100.00,
+        "stock": 99999
+      },
+      "expected_status_code": 200,
+      "expected_response_pattern": "Product object with 'stock' field as 99999."
+    },
+    {
+      "id": "TC010_PUT_UpdateProduct_Boundary_ExceedMaxStock",
+      "title": "Update Product - Boundary Testing (Exceed Max Stock)",
+      "description": "Verify that a PUT request with the 'stock' field exceeding its maximum allowed boundary value returns a 400 Bad Request status code.",
+      "method": "PUT",
+      "endpoint": "/api/v1/products/{existingProductId}",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer <VALID_ADMIN_TOKEN>"
+      },
+      "payload": {
+        "name": "Over Stock Item",
+        "price": 100.00,
+        "stock": 100000
+      },
+      "expected_status_code": 400,
+      "expected_response_pattern": "Error message indicating 'stock' value exceeds maximum allowed."
+    },
+    {
+      "id": "TC011_DELETE_Product_Success_Auth",
+      "title": "Delete Product - Happy Path with Authentication",
+      "description": "Verify that a DELETE request with an authenticated admin token for an existing product ID successfully removes the product, returning 204 No Content.",
+      "method": "DELETE",
+      "endpoint": "/api/v1/products/{productIdToDelete}",
+      "headers": {
+        "Authorization": "Bearer <VALID_ADMIN_TOKEN>"
+      },
+      "payload": null,
+      "expected_status_code": 204,
+      "expected_response_pattern": "Empty response body."
+    },
+    {
+      "id": "TC012_DELETE_Product_Forbidden_UserRole",
+      "title": "Delete Product - Forbidden Access (Non-Admin User)",
+      "description": "Verify that a DELETE request with an authenticated non-admin token for an existing product ID returns a 403 Forbidden status code.",
+      "method": "DELETE",
+      "endpoint": "/api/v1/products/{productIdToDelete}",
+      "headers": {
+        "Authorization": "Bearer <VALID_NON_ADMIN_TOKEN>"
+      },
+      "payload": null,
+      "expected_status_code": 403,
+      "expected_response_pattern": "Error message indicating 'Forbidden' or 'Insufficient Permissions'."
+    },
+    {
+      "id": "TC013_AUTH_Login_Success",
+      "title": "User Authentication - Login Happy Path",
+      "description": "Verify that a POST request to the login endpoint with valid credentials returns a 200 OK status code and an authentication token.",
+      "method": "POST",
+      "endpoint": "/api/v1/auth/login",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "payload": {
+        "username": "testuser",
+        "password": "password123"
+      },
+      "expected_status_code": 200,
+      "expected_response_pattern": "A JSON object containing a JWT token, e.g., {\"token\": \"eyJ...\"}"
+    },
+    {
+      "id": "TC014_AUTH_Login_InvalidCredentials",
+      "title": "User Authentication - Invalid Credentials",
+      "description": "Verify that a POST request to the login endpoint with incorrect credentials returns a 401 Unauthorized status code and an appropriate error message.",
+      "method": "POST",
+      "endpoint": "/api/v1/auth/login",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "payload": {
+        "username": "testuser",
+        "password": "wrongpassword"
+      },
+      "expected_status_code": 401,
+      "expected_response_pattern": "Error message indicating 'Invalid credentials' or 'Unauthorized'."
+    },
+    {
+      "id": "TC015_GET_Products_InvalidQueryParam",
+      "title": "Retrieve Products - Invalid Query Parameter Value",
+      "description": "Verify that a GET request with an invalid value for a query parameter (e.g., 'category' expects specific values, but an arbitrary string is given) returns a 400 Bad Request.",
+      "method": "GET",
+      "endpoint": "/api/v1/products?category=invalidCategoryType",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "payload": null,
+      "expected_status_code": 400,
+      "expected_response_pattern": "Error message indicating 'Invalid value for category' or similar query parameter validation error."
+    }
+  ]
+}

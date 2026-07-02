@@ -1,0 +1,160 @@
+[
+  {
+    "id": "L_001",
+    "title": "Successful Login with Valid Credentials",
+    "priority": "High",
+    "preconditions": "User with valid username and password exists in the system.",
+    "steps": [
+      "1. Navigate to the Login page.",
+      "2. Enter a valid username in the 'Username' field.",
+      "3. Enter the correct password in the 'Password' field.",
+      "4. Click the 'Login' button."
+    ],
+    "expected_result": "User is successfully logged in and redirected to the application's dashboard or home page."
+  },
+  {
+    "id": "L_002",
+    "title": "Login with Invalid Username and Valid Password",
+    "priority": "High",
+    "preconditions": "User with valid credentials exists in the system.",
+    "steps": [
+      "1. Navigate to the Login page.",
+      "2. Enter an unregistered or non-existent username in the 'Username' field.",
+      "3. Enter a valid password (for an existing user) in the 'Password' field.",
+      "4. Click the 'Login' button."
+    ],
+    "expected_result": "An appropriate error message is displayed (e.g., 'Invalid username or password', 'User not found'). User remains on the login page."
+  },
+  {
+    "id": "L_003",
+    "title": "Login with Valid Username and Invalid Password",
+    "priority": "High",
+    "preconditions": "User with valid credentials exists in the system.",
+    "steps": [
+      "1. Navigate to the Login page.",
+      "2. Enter a valid username in the 'Username' field.",
+      "3. Enter an incorrect password in the 'Password' field.",
+      "4. Click the 'Login' button."
+    ],
+    "expected_result": "An appropriate error message is displayed (e.g., 'Invalid username or password', 'Incorrect password'). User remains on the login page."
+  },
+  {
+    "id": "L_004",
+    "title": "Login Attempt with Empty Username Field",
+    "priority": "High",
+    "preconditions": "None.",
+    "steps": [
+      "1. Navigate to the Login page.",
+      "2. Leave the 'Username' field empty.",
+      "3. Enter any password (valid or invalid) in the 'Password' field.",
+      "4. Click the 'Login' button."
+    ],
+    "expected_result": "A client-side or server-side validation error message is displayed for the username field (e.g., 'Username is required', 'Please enter your username'). User remains on the login page."
+  },
+  {
+    "id": "L_005",
+    "title": "Login Attempt with Empty Password Field",
+    "priority": "High",
+    "preconditions": "None.",
+    "steps": [
+      "1. Navigate to the Login page.",
+      "2. Enter any username (valid or invalid) in the 'Username' field.",
+      "3. Leave the 'Password' field empty.",
+      "4. Click the 'Login' button."
+    ],
+    "expected_result": "A client-side or server-side validation error message is displayed for the password field (e.g., 'Password is required', 'Please enter your password'). User remains on the login page."
+  },
+  {
+    "id": "L_006",
+    "title": "Attempt SQL Injection via Username Field",
+    "priority": "Critical",
+    "preconditions": "None.",
+    "steps": [
+      "1. Navigate to the Login page.",
+      "2. Enter a common SQL injection string (e.g., `' OR '1'='1`) in the 'Username' field.",
+      "3. Enter any password (or leave empty) in the 'Password' field.",
+      "4. Click the 'Login' button."
+    ],
+    "expected_result": "Application handles the input securely. Login fails with an invalid credentials error message. No unexpected system behavior, data exposure, server errors, or successful bypass of authentication."
+  },
+  {
+    "id": "L_007",
+    "title": "Attempt SQL Injection via Password Field",
+    "priority": "Critical",
+    "preconditions": "User with valid credentials exists in the system.",
+    "steps": [
+      "1. Navigate to the Login page.",
+      "2. Enter a valid username in the 'Username' field.",
+      "3. Enter a common SQL injection string (e.g., `' OR '1'='1`) in the 'Password' field.",
+      "4. Click the 'Login' button."
+    ],
+    "expected_result": "Application handles the input securely. Login fails with an invalid credentials error message. No unexpected system behavior, data exposure, server errors, or successful bypass of authentication."
+  },
+  {
+    "id": "L_008",
+    "title": "Verify Password Field Input Masking",
+    "priority": "High",
+    "preconditions": "None.",
+    "steps": [
+      "1. Navigate to the Login page.",
+      "2. Locate the 'Password' input field.",
+      "3. Type any characters into the 'Password' field."
+    ],
+    "expected_result": "The characters entered in the 'Password' field are masked (e.g., displayed as asterisks or dots) and not visible in plain text. If a 'show/hide password' toggle exists, verify it functions correctly."
+  },
+  {
+    "id": "L_009",
+    "title": "Login with Username Exceeding Max Length",
+    "priority": "Medium",
+    "preconditions": "System has a defined maximum length for usernames (e.g., 50 characters).",
+    "steps": [
+      "1. Navigate to the Login page.",
+      "2. Attempt to enter a username longer than the maximum allowed length (e.g., 51 characters) into the 'Username' field.",
+      "3. Enter the correct password in the 'Password' field.",
+      "4. Click the 'Login' button."
+    ],
+    "expected_result": "The username field should prevent input beyond the maximum allowed length, or truncate it gracefully, or display a validation error. Login should either proceed with the truncated username (if valid) or fail with an appropriate error."
+  },
+  {
+    "id": "L_010",
+    "title": "Login with Min Length Password",
+    "priority": "Medium",
+    "preconditions": "A user exists with a password that meets the minimum allowed length (e.g., 6 characters).",
+    "steps": [
+      "1. Navigate to the Login page.",
+      "2. Enter a valid username in the 'Username' field.",
+      "3. Enter the correct password of minimum allowed length in the 'Password' field.",
+      "4. Click the 'Login' button."
+    ],
+    "expected_result": "User is successfully logged in and redirected to the dashboard/home page. The password field correctly handles and submits the minimum length input."
+  },
+  {
+    "id": "L_011",
+    "title": "Verify 'Remember Me' Functionality",
+    "priority": "High",
+    "preconditions": "User with valid credentials exists. 'Remember Me' checkbox is present on the login page.",
+    "steps": [
+      "1. Navigate to the Login page.",
+      "2. Enter valid username and password.",
+      "3. Check the 'Remember Me' checkbox.",
+      "4. Click the 'Login' button and verify successful login.",
+      "5. Close the browser completely (all tabs and windows).",
+      "6. Reopen the browser and navigate to the application URL."
+    ],
+    "expected_result": "User is automatically logged in or redirected to the dashboard/home page without needing to re-enter credentials. The session is maintained as per 'Remember Me' duration."
+  },
+  {
+    "id": "L_012",
+    "title": "Verify Brute Force Protection Mechanism",
+    "priority": "Critical",
+    "preconditions": "System has a brute force protection mechanism (e.g., account lockout, CAPTCHA after N failed attempts).",
+    "steps": [
+      "1. Navigate to the Login page.",
+      "2. Enter a valid username.",
+      "3. Enter an *incorrect* password.",
+      "4. Click 'Login'.",
+      "5. Repeat steps 3-4 multiple times until the configured lockout threshold is reached (e.g., 5 failed attempts)."
+    ],
+    "expected_result": "After the configured number of failed attempts, the system implements a security measure (e.g., displays a CAPTCHA, temporarily locks the account, introduces a delay, or displays a specific message indicating too many attempts). User is prevented from making further immediate login attempts or requires additional verification."
+  }
+]

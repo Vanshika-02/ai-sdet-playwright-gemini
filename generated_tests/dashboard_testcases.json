@@ -1,0 +1,297 @@
+{
+  "test_suite": {
+    "name": "Dashboard Module Regression Test Suite",
+    "description": "Comprehensive regression test cases for the Dashboard module, covering various functionalities, performance, and user experience aspects.",
+    "tests": [
+      {
+        "id": "DASH-TC-001",
+        "title": "Verify Default Dashboard Load and Initial Widget Data Display",
+        "description": "Ensure that the dashboard loads successfully with all default widgets displayed correctly and populated with initial data upon user login.",
+        "module": "Dashboard",
+        "priority": "High",
+        "type": "Functional, UI, Performance",
+        "pre_conditions": [
+          "User is logged in with default permissions and has data available for widgets."
+        ],
+        "steps": [
+          "Navigate to the Dashboard URL.",
+          "Observe the loading spinner/indicator.",
+          "Verify that all expected default widgets are rendered on the screen.",
+          "Check that each widget displays relevant data (e.g., numbers, charts) and not 'No Data Available' unless expected.",
+          "Inspect the console for any JavaScript errors related to widget rendering or data fetching."
+        ],
+        "expected_result": "The dashboard loads within acceptable time limits (e.g., < 3 seconds), all default widgets are visible, display accurate initial data, and no console errors are present.",
+        "coverage_areas": [
+          "Widgets",
+          "Performance",
+          "Error handling"
+        ]
+      },
+      {
+        "id": "DASH-TC-002",
+        "title": "Validate Global Navigation Links from Dashboard",
+        "description": "Verify that all navigation links (e.g., 'Reports', 'Settings', 'Users') accessible from the dashboard sidebar or header correctly redirect to their respective modules.",
+        "module": "Dashboard, Navigation",
+        "priority": "High",
+        "type": "Functional, Navigation",
+        "pre_conditions": [
+          "User is logged in and on the Dashboard page."
+        ],
+        "steps": [
+          "Click on the 'Reports' link in the sidebar/header navigation.",
+          "Verify the user is redirected to the Reports module.",
+          "Navigate back to the Dashboard.",
+          "Repeat for 'Settings', 'Users', and any other primary navigation links."
+        ],
+        "expected_result": "Clicking each navigation link successfully redirects the user to the correct module, and the Dashboard state (if applicable) is preserved upon return.",
+        "coverage_areas": [
+          "Navigation",
+          "Error handling"
+        ]
+      },
+      {
+        "id": "DASH-TC-003",
+        "title": "Test Dashboard Search Functionality for Widgets/Content",
+        "description": "Ensure the search bar within the dashboard effectively filters or highlights relevant widgets/content based on keywords entered.",
+        "module": "Dashboard, Search",
+        "priority": "Medium",
+        "type": "Functional",
+        "pre_conditions": [
+          "User is on the Dashboard page with multiple widgets present."
+        ],
+        "steps": [
+          "Locate the dashboard search bar.",
+          "Enter a partial or full name of an existing widget (e.g., 'Sales').",
+          "Verify that only widgets matching the search term are displayed or highlighted, and others are hidden/filtered.",
+          "Enter a search term that does not match any existing widget.",
+          "Verify that an appropriate 'No results found' message is displayed.",
+          "Clear the search bar and confirm all widgets reappear."
+        ],
+        "expected_result": "The search functionality accurately filters/highlights widgets based on input, provides feedback for no matches, and resets correctly.",
+        "coverage_areas": [
+          "Search",
+          "Widgets",
+          "Filters",
+          "Error handling"
+        ]
+      },
+      {
+        "id": "DASH-TC-004",
+        "title": "Validate Application of Global Dashboard Filters (Date Range, Region)",
+        "description": "Verify that applying global filters (e.g., date range, region, department) correctly updates the data across all relevant widgets and charts on the dashboard.",
+        "module": "Dashboard, Filters",
+        "priority": "High",
+        "type": "Functional",
+        "pre_conditions": [
+          "User is on the Dashboard page with multiple data-driven widgets and charts."
+        ],
+        "steps": [
+          "Note the initial data displayed in several key widgets/charts (e.g., 'Total Revenue', 'Orders by Region' chart).",
+          "Open the global date range filter and select a custom range (e.g., 'Last 30 days').",
+          "Apply the filter.",
+          "Verify that the data in all affected widgets and charts updates according to the selected date range.",
+          "Repeat with another filter type (e.g., 'Region: North America').",
+          "Verify subsequent data updates.",
+          "Reset all filters and confirm data reverts to the default/initial state."
+        ],
+        "expected_result": "All relevant dashboard widgets and charts dynamically update their data accurately based on the applied global filters. Resetting filters restores the default view.",
+        "coverage_areas": [
+          "Filters",
+          "Widgets",
+          "Charts",
+          "Error handling"
+        ]
+      },
+      {
+        "id": "DASH-TC-005",
+        "title": "Verify Chart Data Accuracy and Interactive Elements",
+        "description": "Ensure that charts display accurate data, labels, tooltips, and that interactive elements (e.g., drill-down, legend toggles) function as expected.",
+        "module": "Dashboard, Charts",
+        "priority": "High",
+        "type": "Functional, UI",
+        "pre_conditions": [
+          "User is on the Dashboard page with various chart widgets (bar, line, pie, etc.).",
+          "Known underlying data is available for comparison."
+        ],
+        "steps": [
+          "For a bar chart: Hover over a bar and verify the tooltip displays correct value and category.",
+          "For a line chart: Click on a legend item to hide/show a data series and verify the chart updates.",
+          "For a pie/donut chart: Click on a slice if drill-down is enabled, and verify redirection or sub-chart display.",
+          "Compare visible chart values against known backend data or expected calculations for accuracy.",
+          "Verify all axes labels, titles, and legends are clearly visible and correct."
+        ],
+        "expected_result": "Charts display accurate data corresponding to the backend, tooltips are correct, interactive elements function smoothly, and chart UI elements are rendered correctly.",
+        "coverage_areas": [
+          "Charts",
+          "Widgets",
+          "Error handling"
+        ]
+      },
+      {
+        "id": "DASH-TC-006",
+        "title": "Test Dashboard Access and Functionality for a Read-Only User",
+        "description": "Verify that a user with 'Read-Only' permissions can view the dashboard and its widgets, but cannot perform any modification actions (e.g., edit, delete, add widgets).",
+        "module": "Dashboard, User Permissions",
+        "priority": "High",
+        "type": "Security, Functional",
+        "pre_conditions": [
+          "A 'Read-Only' user account is configured.",
+          "Dashboard has existing widgets."
+        ],
+        "steps": [
+          "Log in as a 'Read-Only' user.",
+          "Navigate to the Dashboard.",
+          "Verify all default widgets are visible and data is displayed.",
+          "Attempt to find and click 'Add Widget', 'Edit Dashboard', or 'Delete Widget' options.",
+          "Attempt to drag and drop or resize widgets.",
+          "Attempt to save any changes if such an option appears inadvertently.",
+          "Verify navigation to other modules still works as per read-only permissions."
+        ],
+        "expected_result": "The 'Read-Only' user can view all dashboard content. Modification options (add, edit, delete, reorder widgets) are either absent, disabled, or produce an appropriate permission error message upon interaction. Navigation should align with read-only scope.",
+        "coverage_areas": [
+          "User permissions",
+          "Widgets",
+          "Navigation",
+          "Error handling"
+        ]
+      },
+      {
+        "id": "DASH-TC-007",
+        "title": "Test Widget Add/Remove/Rearrange Functionality for Admin User",
+        "description": "Ensure an Admin user can successfully add new widgets, remove existing ones, and rearrange their layout on the dashboard.",
+        "module": "Dashboard, User Permissions, Widgets",
+        "priority": "High",
+        "type": "Functional, UI",
+        "pre_conditions": [
+          "User is logged in as an 'Admin' user.",
+          "A library of available widgets exists."
+        ],
+        "steps": [
+          "Log in as an 'Admin' user and navigate to the Dashboard.",
+          "Click the 'Add Widget' button.",
+          "Select a new widget from the available list and add it to the dashboard.",
+          "Verify the new widget appears on the dashboard.",
+          "Drag and drop an existing widget to a different position on the dashboard.",
+          "Verify the widget's position has updated.",
+          "Click the 'Remove' or 'Delete' option for a widget (e.g., the newly added one).",
+          "Confirm the widget is removed from the dashboard.",
+          "Save dashboard layout changes if a 'Save' button is present."
+        ],
+        "expected_result": "Admin user can successfully add, remove, and rearrange widgets. Changes are persistent after saving and refreshing the page.",
+        "coverage_areas": [
+          "User permissions",
+          "Widgets",
+          "Error handling"
+        ]
+      },
+      {
+        "id": "DASH-TC-008",
+        "title": "Verify Dashboard Responsiveness Across Various Screen Sizes",
+        "description": "Ensure the dashboard layout, widgets, and charts adapt correctly and remain usable on different screen resolutions (desktop, tablet, mobile).",
+        "module": "Dashboard, Responsiveness",
+        "priority": "High",
+        "type": "UI, Responsiveness",
+        "pre_conditions": [
+          "User is on the Dashboard page.",
+          "Browser developer tools are available."
+        ],
+        "steps": [
+          "Open the dashboard in a desktop browser.",
+          "Use browser developer tools to simulate tablet screen sizes (e.g., iPad Pro, 768x1024px).",
+          "Verify widgets re-align, stack, or resize appropriately. Check for horizontal scrollbars where none should exist.",
+          "Verify charts remain legible and interactive.",
+          "Simulate mobile screen sizes (e.g., iPhone 13, 390x844px).",
+          "Verify widgets stack vertically, text is readable, and interactive elements are tappable.",
+          "Check for any overlapping elements or cut-off content.",
+          "Rotate screen orientation (portrait/landscape) and verify adaptability."
+        ],
+        "expected_result": "The dashboard layout, widgets, and charts adjust responsively to different screen sizes and orientations without loss of functionality, content overlap, or significant UI defects. All elements remain accessible and usable.",
+        "coverage_areas": [
+          "Responsiveness",
+          "Widgets",
+          "Charts",
+          "UI"
+        ]
+      },
+      {
+        "id": "DASH-TC-009",
+        "title": "Evaluate Dashboard Load Performance Under Typical Conditions",
+        "description": "Measure and confirm that the dashboard loads within acceptable performance thresholds when fetching and rendering data for all widgets.",
+        "module": "Dashboard, Performance",
+        "priority": "High",
+        "type": "Performance",
+        "pre_conditions": [
+          "User is logged in with a typical set of dashboard widgets and data.",
+          "Performance monitoring tools (e.g., browser network tab, Lighthouse) are available."
+        ],
+        "steps": [
+          "Navigate to the Dashboard URL (ideally from a cold cache).",
+          "Open the browser's developer tools 'Network' tab.",
+          "Reload the dashboard page.",
+          "Monitor the 'DOMContentLoaded' and 'Load' events.",
+          "Observe the total time taken for all widget data API calls to complete.",
+          "Use Lighthouse or similar tool to get a performance score and check metrics like 'First Contentful Paint' and 'Largest Contentful Paint'."
+        ],
+        "expected_result": "The dashboard loads completely within predefined performance SLAs (e.g., 'DOMContentLoaded' < 1.5s, 'Load' < 3s, all critical API calls complete within 2s). No excessively long-running scripts or network requests are observed.",
+        "coverage_areas": [
+          "Performance",
+          "Widgets",
+          "Charts",
+          "Navigation"
+        ]
+      },
+      {
+        "id": "DASH-TC-010",
+        "title": "Test Error Handling for Widget Data API Failures",
+        "description": "Verify how the dashboard handles and displays errors when individual widget data fetching APIs fail or return erroneous responses.",
+        "module": "Dashboard, Error Handling",
+        "priority": "Medium",
+        "type": "Error Handling, Functional",
+        "pre_conditions": [
+          "User is on the Dashboard page.",
+          "Ability to simulate API failures (e.g., mock server, network throttling, intercepting requests)."
+        ],
+        "steps": [
+          "Simulate a 500 Internal Server Error for the API endpoint of a specific widget (e.g., 'Sales Overview').",
+          "Reload the dashboard.",
+          "Verify that the failing widget displays an appropriate error message (e.g., 'Failed to load data', 'Error retrieving widget data').",
+          "Ensure that other widgets on the dashboard continue to load and display data correctly.",
+          "Simulate a network timeout for another widget's API call.",
+          "Verify the widget displays a timeout-related error or a generic failure message.",
+          "Ensure the dashboard as a whole remains functional and doesn't crash."
+        ],
+        "expected_result": "Individual widgets gracefully handle their respective API failures by displaying informative error messages without affecting the loading or functionality of other widgets on the dashboard. The overall dashboard remains stable.",
+        "coverage_areas": [
+          "Error handling",
+          "Widgets",
+          "Charts"
+        ]
+      },
+      {
+        "id": "DASH-TC-011",
+        "title": "Verify User-Specific Dashboard Personalization Persistence",
+        "description": "Ensure that personalized dashboard layouts (e.g., added widgets, reordered widgets) are saved and persist across user sessions for the logged-in user.",
+        "module": "Dashboard, User Permissions",
+        "priority": "Medium",
+        "type": "Functional",
+        "pre_conditions": [
+          "User is logged in as an 'Admin' or a user with dashboard customization permissions."
+        ],
+        "steps": [
+          "Log in to the application.",
+          "Add a new widget to the dashboard.",
+          "Rearrange the position of at least two existing widgets.",
+          "Log out of the application.",
+          "Log back in with the same user account.",
+          "Navigate to the Dashboard.",
+          "Verify that the newly added widget is still present and the reordered widgets maintain their customized positions."
+        ],
+        "expected_result": "Dashboard personalization (added/reordered widgets) is successfully saved and persists for the individual user across different login sessions.",
+        "coverage_areas": [
+          "Widgets",
+          "User permissions"
+        ]
+      }
+    ]
+  }
+}

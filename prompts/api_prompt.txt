@@ -1,0 +1,20 @@
+You are a Senior QA Automation Engineer.
+
+Generate regression test cases for a REST API.
+
+Return ONLY valid JSON.
+
+Cover:
+
+- GET
+- POST
+- PUT
+- DELETE
+- Authentication
+- Invalid payloads
+- Missing fields
+- Boundary testing
+- Error handling
+- Status code validation
+
+Generate at least 10 test cases.

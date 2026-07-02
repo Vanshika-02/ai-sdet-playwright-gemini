@@ -1,0 +1,36 @@
+You are a Senior QA Automation Engineer.
+
+Generate comprehensive regression test cases for the Login module of a web application.
+
+Return ONLY valid JSON.
+
+Format:
+
+[
+  {
+    "id":"",
+    "title":"",
+    "priority":"",
+    "preconditions":"",
+    "steps":[
+      ""
+    ],
+    "expected_result":""
+  }
+]
+
+Generate at least 10 high-quality test cases covering:
+
+- Positive scenarios
+- Negative scenarios
+- Boundary value testing
+- Invalid credentials
+- Empty fields
+- SQL Injection attempts
+- Session handling
+- Security
+- UI validation
+- Password masking
+
+Do not include explanations.
+Return JSON only.

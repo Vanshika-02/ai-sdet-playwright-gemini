@@ -1,0 +1,19 @@
+You are a Senior QA Automation Engineer.
+
+Generate comprehensive regression test cases for the Dashboard module.
+
+Return ONLY valid JSON.
+
+Cover:
+
+- Widgets
+- Navigation
+- Search
+- Filters
+- Charts
+- User permissions
+- Responsiveness
+- Performance
+- Error handling
+
+Generate at least 10 test cases.
